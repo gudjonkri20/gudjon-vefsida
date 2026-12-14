@@ -4,13 +4,17 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build && node scripts/postbuild.mjs",
+    "dev": "node v6/lab/dev.mjs --port 4530 --api mock",
+    "build": "node scripts/build-site.mjs",
+    "dev:react": "vite",
+    "build:react": "tsc && vite build && node scripts/postbuild.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "netlify:dev": "netlify dev",
     "deploy": "netlify deploy --prod",
-    "og": "node scripts/og-cards.mjs"
+    "og": "node scripts/og-cards.mjs",
+    "check:assistant": "node scripts/check-assistant.mjs",
+    "eval:assistant": "node scripts/eval-assistant.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.92.0",

@@ -3,34 +3,58 @@
   publish = "dist"
   functions = "netlify/functions"
 
-[dev]
-  command = "npm run dev"
-  port = 3000
-  targetPort = 5173
-  publish = "dist"
-  framework = "vite"
-  autoLaunch = true
+# The live site is the one-page v6 in v6/ (since 2026-12-14). `npm run build`
+# (scripts/build-site.mjs) copies only the page and the files it loads into
+# dist/; v6/lab and the READMEs are never published. The old React site in
+# src/ is no longer built (`npm run build:react`); the chat function still
+# reads its data from src/data.
+# Local preview: npm run dev  ->  http://127.0.0.1:4530/
 
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
 
-# There is deliberately no "/* -> /index.html 200" catch-all any more.
-#
-# The build writes a real HTML file for every route (scripts/postbuild.mjs),
-# so each page is served with its own title and share card, and an address
-# that matches no file falls through to 404.html with a 404 status. The app
-# still boots inside 404.html and draws the "not found" page. With the
-# catch-all, every address on the site answered 200, real or not.
+# Addresses of the old multi-page site, so shared links still land on the page.
+[[redirects]]
+  from = "/is/*"
+  to = "/"
+  status = 301
 
-# Fingerprinted build output: the filename changes whenever the content does,
-# so a browser can keep it for a year without ever asking again. Before this
-# every script, stylesheet and font was re-validated on every visit.
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+[[redirects]]
+  from = "/projects/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/services"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/cv"
+  to = "/"
+  status = 301
+
+# Any other address that matches no file gets 404.html with a 404 status.
+# The page's files keep the same names when they change (assets/day.mp4 and so
+# on), so they are NOT cached as immutable: Netlify's default (revalidate with
+# an ETag, a cheap 304 when unchanged) keeps an update visible at once.
 
 [[headers]]
   for = "/*"

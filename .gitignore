@@ -31,3 +31,5 @@ dist-ssr
 
 # Netlify
 .netlify
+# Scratch report from npm run eval:assistant
+eval-assistant.md

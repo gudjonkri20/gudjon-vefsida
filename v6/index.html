@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guðjón Kristjánsson · AI that actually works</title>
+<meta name="description" content="Guðjón Kristjánsson, AI Specialist at Icelandia in Reykjavík. 24 AI systems built, advisory and hands-on training for your team.">
+<meta name="theme-color" content="#F3F0EA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gudjonkristjansson.netlify.app/">
+<meta property="og:title" content="Guðjón Kristjánsson · AI that actually works">
+<meta property="og:description" content="AI Specialist at Icelandia in Reykjavík. 24 AI systems built, advisory and hands-on training for your team.">
+<meta property="og:image" content="https://gudjonkristjansson.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%230E1116'/><path d='M3 16a13 13 0 0 1 26 0z' fill='%23E2661B'/></svg>">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<canvas id="ground" aria-hidden="true"></canvas>
+<video id="fjord" muted loop playsinline preload="auto" aria-hidden="true"></video>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Guðjón Kristjánsson</a>
+  <nav class="nav__links" aria-label="Main"><a href="#work">Work</a><a href="#help">How I help</a><a href="#about">About</a></nav>
+  <a class="btn" href="#contact">Work with me</a>
+</header>
+
+<nav class="rail" id="rail" aria-label="Where you are">
+  <ol>
+    <li><a href="#top">Guðjón</a></li>
+    <li><a href="#work">The work</a></li>
+    <li><a href="#help">How I help</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+  <i class="rail__sun" aria-hidden="true"></i>
+</nav>
+
+<main>
+  <!-- 1 · day -->
+  <section class="hero" id="top">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <dl class="stats">
+          <div><dd data-count="24">24</dd><dt>AI systems built at Icelandia</dt></div>
+          <div><dd data-count="3">3</dd><dt>assistants answering travellers</dt></div>
+          <div><dd data-count="8">8</dd><dt>Claude connectors on company data</dt></div>
+        </dl>
+        <h1><span class="ln"><span>AI that actually</span></span><span class="ln"><span><em>works.</em></span></span></h1>
+        <p class="lede">I’m Guðjón, AI Specialist at Icelandia in Reykjavík. I build AI that runs in production every day, and I help other teams find what AI should actually do for them.</p>
+        <div class="ctas"><a class="btn btn--lg" href="#contact">Work with me</a><a class="more" href="#work">See what I’ve built</a></div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to advisory and training<small>On-site in Iceland or remote</small></p>
+      </div>
+    </div>
+    <div class="trust" aria-label="Where my AI runs">
+      <p>In production at</p>
+      <ul><li>Icelandia</li><li>Reykjavík Excursions</li><li>Flybus</li><li>Dive.is</li></ul>
+    </div>
+  </section>
+
+  <!-- 2 · midnight: the glass opens, the work rises -->
+  <section class="night" id="work" aria-labelledby="night-title">
+    <div class="night__stick">
+      <p class="turn turn--a">Most AI never makes it past the demo.</p>
+      <div class="turn turn--b">
+        <h2 id="night-title">Mine works around the clock.</h2>
+        <p>24 systems built at Icelandia. All but one are running.</p>
+        <span class="clock" aria-hidden="true"><i></i><b>Midnight sun</b></span>
+      </div>
+      <div class="win" id="win">
+        <i class="etch" style="--etch:url(assets/contour-esja.webp)" aria-hidden="true"></i>
+        <div class="win__bar"><i></i><i></i><i></i><b>24 systems · built and run by Guðjón</b><span class="win__state"><em></em>23 running · 1 paused</span></div>
+        <div class="win__body">
+          <nav class="side" aria-label="Groups"><p>At Icelandia</p><span class="side__hi" aria-hidden="true"></span></nav>
+          <div class="main" aria-live="polite"><h3 class="main__t"></h3><p class="main__b"></p><div class="cards"></div></div>
+        </div>
+        <span class="etch__at" aria-hidden="true">Esja · 64.23° N 21.70° W</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · how I help -->
+  <section class="help" id="help" aria-labelledby="help-title">
+    <div class="help__head">
+      <h2 id="help-title">How I can help your team</h2>
+      <p>I build AI inside Icelandia. For everyone else, I give honest advice and hands-on training, so your people can do it themselves.</p>
+    </div>
+    <div class="offers">
+      <article class="offer" data-wipe>
+        <i class="etch" style="--etch:url(assets/contour-thingvellir.webp)" aria-hidden="true"></i>
+        <p class="offer__k">Advisory</p>
+        <h3>A second opinion on what AI can, and cannot, do for your business.</h3>
+        <ul><li>Honest second opinions, not pitches</li><li>Separating hype from substance</li><li>Build or buy, and where to start</li></ul>
+        <p class="offer__f">Calls, half-day sessions or short written reviews.</p>
+        <a class="offer__a" href="mailto:gudjonk6@gmail.com?subject=Advisory%20inquiry">Ask about advisory</a>
+      </article>
+      <article class="offer" data-wipe>
+        <i class="etch" style="--etch:url(assets/contour-thingvellir.webp)" aria-hidden="true"></i>
+        <span class="etch__at" aria-hidden="true">Þingvellir · 64.18° N 21.13° W</span>
+        <p class="offer__k">Training and workshops</p>
+        <h3>Hands-on AI sessions for engineers and non-engineers alike.</h3>
+        <ul><li>For leaders and operations: practical AI literacy</li><li>For engineers: RAG, agents and MCP in production</li><li>In Icelandic or English</li></ul>
+        <p class="offer__f">Half a day to several days. On-site in Iceland or remote.</p>
+        <a class="offer__a" href="mailto:gudjonk6@gmail.com?subject=Training%20inquiry">Ask about training</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4 · about, at dawn -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <figure class="about__pic"><img src="assets/him-gallery.webp" alt="Guðjón Kristjánsson beside Van Gogh’s Wheat Field with Cypresses" width="768" height="1024" decoding="async"></figure>
+    <div class="about__text">
+      <h2 id="about-title" data-rise>I started with people, then learned the machines.</h2>
+      <p data-rise>A degree in psychology, then eight years leading teams for the City of Reykjavík. Then a master’s in cognitive science at Aarhus, with a thesis on age and gender bias in Icelandic speech recognition.</p>
+      <p data-rise>Since 2024 I’ve built AI at Icelandia: the assistants on icelandia.com, flybus.is and dive.is, and the tools staff use behind them. I build for the people who will use it, and I teach the way people actually learn.</p>
+      <dl class="facts" data-rise>
+        <div><dt>Education</dt><dd>MSc Cognitive Science, Aarhus University</dd></div>
+        <div><dt>Before that</dt><dd>BSc Psychology, University of Iceland</dd></div>
+        <div><dt>Languages</dt><dd>Icelandic, English, Danish</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5 · contact, morning -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact__map" aria-hidden="true"><i class="etch" style="--etch:url(assets/contour-hnukur.webp)"></i><span class="etch__at">Hvannadalshnúkur, Iceland’s highest point<br>64.01° N 16.68° W</span></div>
+    <h2 id="contact-title" data-rise>What should AI do at your company?</h2>
+    <p class="contact__lead" data-rise>Tell me what your team spends its time on. I read every email myself.</p>
+    <a class="contact__mail" href="mailto:gudjonk6@gmail.com?subject=Hello%20Gu%C3%B0j%C3%B3n" data-rise>gudjonk6@gmail.com</a>
+    <p class="contact__alt" data-rise>Or call <a href="tel:+3548654146">+354 865 4146</a> · <a href="https://linkedin.com/in/gu%C3%B0j%C3%B3n-kristj%C3%A1nsson-7a3b083b/">LinkedIn</a></p>
+    <footer class="foot">
+      <p>© 2026 Guðjón Kristjánsson, Reykjavík.</p>
+      <p>The photo of me is real. The fjord and its day are generated with AI. Contour lines: ÍslandsDEM v1.0, Náttúrufræðistofnun Íslands, CC BY 4.0, via Mapterhorn.</p>
+    </footer>
+  </section>
+</main>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="frames.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

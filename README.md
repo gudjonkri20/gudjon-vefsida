@@ -2,6 +2,10 @@
 
 Source for [gudjonkristjansson.com](https://gudjonkristjansson.com) — Guðjón Kristjánsson's personal portfolio and consulting site.
 
+> **Since 2026-12-14 the live site is the one-page v6 in [`v6/`](v6/README.md)** (run it with `npm run dev`).
+> Everything below describes the previous React site in `src/`, which is no longer built. The chat function
+> still reads its data from `src/data`.
+
 ## Stack
 
 - React 18 + TypeScript + Vite 5

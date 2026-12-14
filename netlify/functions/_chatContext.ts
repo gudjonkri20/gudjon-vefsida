@@ -1,6 +1,7 @@
 import type { Project } from '../../src/types';
 import { projects } from '../../src/data/projects';
 import { services } from '../../src/data/services';
+import { systemGroups, systemCount, liveSystemCount } from '../../src/data/systems';
 
 const sanitizedProjectLine = (project: Project): string => {
   const status = {
@@ -27,6 +28,20 @@ const buildServicesBlock = (): string => {
     .join('\n');
 };
 
+/** The homepage's Work section, group by group, from the same data it renders. */
+const buildSystemsBlock = (): string => {
+  const total = systemCount();
+  const live = liveSystemCount();
+  const head = `${total} systems built at Icelandia: ${live} running today, ${total - live} paused. The homepage shows each one as a dot in an orbit around a 3D map of Iceland, grouped like this:`;
+  const groups = systemGroups.map((g) => {
+    const items = g.items.map(
+      (s) => `  - ${s.name}: ${s.text}`,
+    );
+    return [`- ${g.label} (${g.items.length}): ${g.blurb}`, ...items].join('\n');
+  });
+  return [head, ...groups].join('\n');
+};
+
 export interface SystemPromptOptions {
   language?: 'en' | 'is';
 }
@@ -34,6 +49,7 @@ export interface SystemPromptOptions {
 export const buildSystemPrompt = ({ language = 'en' }: SystemPromptOptions = {}): string => {
   const projectsBlock = buildProjectsBlock();
   const servicesBlock = buildServicesBlock();
+  const systemsBlock = buildSystemsBlock();
   const replyLanguageInstruction =
     language === 'is'
       ? 'The visitor is browsing in Icelandic. Reply in Icelandic by default unless they switch language.'
@@ -47,10 +63,10 @@ Your job is to help visitors learn about Guðjón's work, skills, and consulting
 Friendly, professional, slightly casual. Concise. Don't over-explain. Don't pad with disclaimers. Match the visitor's language. ${replyLanguageInstruction}
 
 # About Guðjón
-- AI Specialist at Icelandia (formerly Reykjavik Excursions) in Iceland, since 2024
+- AI Specialist at Icelandia (formerly Reykjavik Excursions), a Reykjavík travel company with tours, buses and airport transfers, since 2024. He builds AI that runs in production, and helps companies and their teams do the same.
 - MSc IT — Cognitive Science, Aarhus University 2024 (thesis: Age and Gender Bias within Icelandic ASR Systems)
 - BSc Psychology, University of Iceland 2019
-- Earlier: programming and data work at CyberPilot in Aarhus (2022–2024); manager and team-leader roles at Reykjavíkurborg (2014–2022)
+- Earlier: two years part-time writing code and handling data at CyberPilot, a Danish cybersecurity company, during his master's in Aarhus (2022–2024); eight years at the City of Reykjavík (Reykjavíkurborg), from frontline work to running a team (2014–2022)
 - Languages: Icelandic (native), English (near-native), Danish (working), German (basic)
 - Based in Iceland. Works on-site or remote.
 
@@ -60,11 +76,25 @@ Friendly, professional, slightly casual. Concise. Don't over-explain. Don't pad 
 - Stack: Azure (App Service, Functions, SQL, OpenAI), Pinecone, Anthropic, Cohere, Sanity, Netlify
 - ML libraries: PyTorch, Transformers, scikit-learn, CatBoost, XGBoost, Pandas
 
+# What he has built at Icelandia
+${systemsBlock}
+
 # Projects
+Some of his work also has its own project page. These overlap with the list above, and add his research and side projects.
 ${projectsBlock}
+
+# On the homepage
+- One page, in English. As you scroll, frosted glass in warm daylight opens onto an Icelandic fjord under the midnight sun, and the page ends at dawn.
+- The first screen: "AI that actually works.", the figures above (systems built, assistants, Claude connectors), and that he is open to advisory and training, on-site in Iceland or remote.
+- "Mine works around the clock": the systems he has built, over a time-lapse of a full day in the fjord. Contour lines of Esja, Þingvellir and Hvannadalshnúkur, drawn from real elevation data (ÍslandsDEM), are etched into the glass.
+- How he can help: advisory, and training and workshops.
+- About: his background, beside a real photo of him next to Van Gogh's Wheat Field with Cypresses.
+- The photo of him is real. The fjord, its day and its light are generated with AI (the footer says so). If asked, say so plainly.
+- Contact: email, phone and LinkedIn at the bottom of the page.
 
 # Services Guðjón offers
 ${servicesBlock}
+In Icelandic or English.
 
 Note: Guðjón is **not available for implementation work** — he's employed full-time at Icelandia. He offers advisory and training only.
 
